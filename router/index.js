@@ -7,9 +7,15 @@ const messages = [
   { text: 'Express is awesome!', user: 'Bob', added: new Date() }
 ];
 
+// mw to attach messages to res locals 
+router.use((req, res, next) => {
+res.locals.messages = messages;
+next()
+
+})
 // GET home page
 router.get('/', (req, res) => {
-  res.render('index', { title: 'Mini Messageboard', messages });
+  res.render('index', { title: 'Mini Messageboard' });
 });
 
 // GET new message form
@@ -17,4 +23,13 @@ router.get('/new', (req, res) => {
   res.render('form', {title: 'New Message'})
 });
 
+router.post('/new', (req, res) => {
+
+  const messageUser = req.body.user;
+  const messageText = req.body.text;
+
+  messages.push({ text: messageText, user: messageUser, added: new Date() });
+
+  res.redirect('/')
+})
 module.exports = router;
