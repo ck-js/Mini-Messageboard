@@ -2,17 +2,14 @@
 <!-- Add your EJS templates here -->
 
 <h1><%= title %></h1>
+<a href="/new">Add New Message</a>
+
 <ul>
-    <% messages.forEach(msg => { %>
-        <li>
-                  <strong><%= msg.user %></strong>: <%= msg.text %>
+  <% messages.forEach((msg, index) => { %>
+    <li>
+      <strong><%= msg.user %></strong>: <%= msg.text %> <a href="/message/<%= index %>"" target='_blank'> View Details</a>
       <br>
       <small><%= msg.added.toLocaleString() %></small>
     </li>
   <% }) %>
-</ul>
-        </li>
-
-
-    })
 </ul>

@@ -1,0 +1,9 @@
+<h1><%= title %></h1>
+
+<div class="message-details">
+  <h2>From: <%= message.user %></h2>
+  <p><%= message.text %></p>
+  <small>Posted on: <%= message.added.toLocaleString() %></small>
+</div>
+
+<a href="/">Back to Messages</a>

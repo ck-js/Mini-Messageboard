@@ -32,4 +32,20 @@ router.post('/new', (req, res) => {
 
   res.redirect('/')
 })
+
+router.get('/message/:id', (req, res) => {
+const msgId = req.params.id;
+const message = messages[msgId];
+if (!message) {
+  res.status(404).send("Message Not Found")
+}
+res.render('message-details', {
+  title: 'Message Details',
+  message: message
+})
+
+
+
+
+})
 module.exports = router;
